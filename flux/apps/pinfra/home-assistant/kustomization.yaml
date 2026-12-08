@@ -505,7 +505,7 @@ patches:
               actions:
                 - action: "switch.turn_{{ trigger.to_state.state }}"
                   target:
-                    entity_id: switch.esp32_living_room_christmas_lights
+                    entity_id: switch.salon_esp32_living_room_christmas_lights
 
           # Office ambient lights as one entity: the Hue zone only covers the
           # two Hue lamps, this also includes the Nanoleaf and the Govee lamp.
