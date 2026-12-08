@@ -485,6 +485,28 @@ patches:
                       La cocina intentó {{ trigger.event.data.domain }}.{{ trigger.event.data.service }}
                       {{ trigger.event.data.service_data.entity_id | default('') }}; se ha deshecho.
 
+          # The living room curtain lights have no plug of their own: an ESP32
+          # replays their infrared remote (esp32-living-room, added through the
+          # ESPHome integration). They follow the Hue zone "Navidad interior",
+          # so whatever turns that zone on or off also reaches them.
+          automation luces_cortina:
+            - id: curtain_lights_follow_navidad_interior
+              alias: "Luces de la cortina: siguen a Navidad interior"
+              mode: queued
+              triggers:
+                - trigger: state
+                  entity_id: light.navidad_interior
+                  from: "off"
+                  to: "on"
+                - trigger: state
+                  entity_id: light.navidad_interior
+                  from: "on"
+                  to: "off"
+              actions:
+                - action: "switch.turn_{{ trigger.to_state.state }}"
+                  target:
+                    entity_id: switch.esp32_living_room_christmas_lights
+
           # Office ambient lights as one entity: the Hue zone only covers the
           # two Hue lamps, this also includes the Nanoleaf and the Govee lamp.
           light:
